@@ -1,59 +1,90 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Português"><meta name="theme-color" content="#009c3b">
 <title>Português do Dia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff9d6;--fg:#12301c;--card:#fffef6;--ac:#009c3b;--ac2:#ffdf00;--bl:#002776;--mut:#4d6a58;--bd:#bfe3c8}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1d12;--fg:#f2f7e8;--card:#142a1c;--mut:#a9c7b3;--bd:#2c5a3a}}
+<style>:root{--bg:#fff9d6;--fg:#12301c;--card:#fffef6;--ac:#009c3b;--ac2:#ffdf00;--bl:#002776;--mut:#4d6a58;--bd:#bfe3c8;--line:#ece6c8}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d12;--fg:#f2f7e8;--card:#142a1c;--mut:#a9c7b3;--bd:#2c5a3a;--line:#24462f}}
 *{box-sizing:border-box}
-body{margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23009c3b' opacity='.13'%3E%3Cpath d='M20 70c25-40 55-40 70-10-30 0-50 10-70 10z'/%3E%3Cpath d='M110 150c-5-30 10-50 35-55-5 30-15 45-35 55z'/%3E%3C/g%3E%3Cg fill='%23ffdf00' opacity='.35'%3E%3Ccircle cx='120' cy='35' r='9'/%3E%3Ccircle cx='40' cy='125' r='6'/%3E%3C/g%3E%3Cg fill='%23002776' opacity='.07'%3E%3Cpath d='M70 110l10-18 10 18-10 18z'/%3E%3C/g%3E%3C/svg%3E"),var(--bg);color:var(--fg);font:18px/1.5 "Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif}
-main{max-width:660px;margin:auto;padding:0 14px 60px}
-.hero{margin:0 -14px;border-radius:0 0 28px 28px;overflow:hidden;border-bottom:5px solid var(--ac2)}
+body{margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23009c3b' opacity='.1'%3E%3Cpath d='M20 70c25-40 55-40 70-10-30 0-50 10-70 10z'/%3E%3Cpath d='M110 150c-5-30 10-50 35-55-5 30-15 45-35 55z'/%3E%3C/g%3E%3Cg fill='%23ffdf00' opacity='.3'%3E%3Ccircle cx='120' cy='35' r='9'/%3E%3Ccircle cx='40' cy='125' r='6'/%3E%3C/g%3E%3Cg fill='%23002776' opacity='.06'%3E%3Cpath d='M70 110l10-18 10 18-10 18z'/%3E%3C/g%3E%3C/svg%3E"),var(--bg);color:var(--fg);font:17px/1.55 "Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif;padding-bottom:104px;-webkit-text-size-adjust:100%}
+main{max-width:660px;margin:auto;padding:0 16px 24px}
+.hero{margin:0 -16px;border-radius:0 0 24px 24px;overflow:hidden;border-bottom:4px solid var(--ac2)}
 .hero svg{display:block;width:100%;height:auto}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-h1{margin:0;font-size:1.7rem;font-weight:800;color:var(--ac)}
-h2{font-weight:800;color:var(--bl)}@media(prefers-color-scheme:dark){h2{color:var(--ac2)}}
-.cd{background:var(--bl);color:var(--ac2);padding:4px 14px;border-radius:99px;font-weight:600;font-size:.9rem}
-.card{position:relative;background:var(--card);border:3px solid var(--ac);border-radius:22px;padding:18px;margin:16px 0;box-shadow:6px 6px 0 var(--ac2)}
-.badge{float:right;margin:0 0 8px 10px;width:76px;height:76px;border-radius:50%;background:var(--ac2);border:4px solid var(--ac);outline:4px solid var(--bl);display:grid;place-items:center;font-size:2.3rem}
-.tag{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ac);font-weight:800}
-.pt{font-size:1.8rem;font-weight:800;margin:4px 0 0;line-height:1.2}.pr{color:var(--mut);font-style:italic}
-.en{font-size:1.2rem;font-weight:600;margin:8px 0}.note{background:rgba(0,156,59,.1);border-radius:14px;padding:10px 14px;margin-top:12px;clear:both}
-button{font:inherit;font-weight:600;padding:8px 16px;border-radius:99px;border:3px solid var(--ac);background:var(--card);color:var(--fg);cursor:pointer}
-button.p{background:var(--ac);color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap}
-.hid{filter:blur(7px);cursor:pointer}ol{padding:0;list-style:none}
-li{padding:8px 10px;margin:6px 0;border-radius:14px;background:var(--card);border:2px solid var(--bd);cursor:pointer}li b{color:var(--ac)}li.done{opacity:.55}
-.foot{text-align:center;margin-top:30px}.foot svg{width:100%;max-width:380px}
-
-@font-face{font-family:"Brasilero";src:local("Brasilêro"),local("Brasilero"),url("Brasilero.woff2") format("woff2"),url("Brasilero.ttf") format("truetype"),url("Brasilero.otf") format("opentype")}
-body{font-family:"Brasilero","Patrick Hand","Baloo 2","Trebuchet MS",system-ui,sans-serif;font-size:20px}
-h1,h2,.pt,.tag,.cd,button{font-family:"Brasilero","Gochi Hand","Patrick Hand",cursive;font-weight:400}
-h1{font-size:2rem;letter-spacing:.02em}.pt{font-size:2rem}.en{font-weight:400;font-size:1.3rem}
-.kidbox{display:flex;align-items:flex-end;gap:12px;margin-top:14px;clear:both}
-.kid{width:100px;flex:none;cursor:pointer;overflow:visible;animation:bob 2.4s ease-in-out infinite}
-.kid:focus-visible{outline:3px solid var(--bl);border-radius:12px}
-.bubble{position:relative;background:#fff;color:#12301c;border:3px solid var(--ac);border-radius:18px;padding:10px 14px;flex:1;margin-bottom:26px}
-.bubble::before{content:"";position:absolute;left:-14px;bottom:18px;border:8px solid transparent;border-right:12px solid var(--ac);border-left:0}
-.bubble button{margin-top:6px;padding:4px 12px;font-size:.95rem}
-.mo{opacity:0}.wave{transform-origin:34px 86px;animation:wave 1.1s ease-in-out infinite alternate}
-.talk{animation:hop .35s ease-in-out infinite alternate}.talk .mo{animation:mt .22s steps(1) infinite alternate}
-@keyframes bob{50%{transform:translateY(-4px)}}@keyframes hop{to{transform:translateY(-9px)}}@keyframes wave{to{transform:rotate(-14deg)}}@keyframes mt{0%{opacity:0}50%,100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.kid,.wave,.talk,.talk .mo{animation:none}}
-.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.kv{font-size:.9rem}.bubble select{max-width:100%;font:inherit;font-size:.85rem;margin-top:6px;border-radius:10px;border:2px solid var(--ac);padding:2px 6px;background:#fff;color:#12301c}.tip{font-size:.8rem;color:#4d6a58;margin-top:6px;line-height:1.3}
-#card select{max-width:100%;font:inherit;font-size:.85rem;margin-top:10px;border-radius:10px;border:2px solid var(--ac);padding:2px 6px;background:#fff;color:#12301c}#card .tip{font-size:.8rem;color:var(--mut);margin-top:6px;line-height:1.3}
-.nl{text-align:center;margin:22px 0 8px}.nl button{font-size:1.3rem;padding:12px 26px}
-.dr{transform-box:fill-box;transform-origin:center}.dr.hit{animation:pulse .28s ease-out infinite}@keyframes pulse{0%{transform:scale(1.09) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
-@media(prefers-reduced-motion:reduce){.dr.hit{animation:none}}
-#words{display:none}body.wv #words{display:block}body.wv main>*:not(#words):not(.foot){display:none}
-.wgrid{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0 20px}@media(min-width:520px){.wgrid{grid-template-columns:1fr 1fr}}
-.wi{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:8px 12px;color:var(--fg);font:inherit;cursor:pointer}
-.wi b{display:block;color:var(--ac);font-size:1.15rem;font-family:"Brasilero","Gochi Hand","Patrick Hand",cursive;font-weight:400}
-.wi span{display:block;font-size:.9rem;color:var(--mut)}
-.wi em{display:block;font-size:.8rem;color:var(--bl);font-style:normal}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+h1{margin:0;font-family:"Brasilero","Gochi Hand","Patrick Hand",cursive;font-weight:400;font-size:1.95rem;line-height:1.15;color:var(--ac);letter-spacing:.01em}
+h2{margin:0;font-family:"Brasilero","Gochi Hand","Patrick Hand",cursive;font-weight:400;font-size:1.3rem;color:var(--bl)}
+@media(prefers-color-scheme:dark){h2{color:var(--ac2)}}
+.cd{background:var(--bl);color:var(--ac2);padding:5px 13px;border-radius:99px;font-weight:600;font-size:.8rem}
+.card{position:relative;background:var(--card);border:2px solid var(--ac);border-radius:22px;padding:20px 18px;margin:18px 0 0;box-shadow:4px 4px 0 var(--ac2)}
+.badge{float:right;margin:0 0 10px 12px;width:62px;height:62px;border-radius:50%;background:var(--ac2);border:3px solid var(--ac);display:grid;place-items:center;overflow:hidden}
+.badge svg{width:38px;height:38px;display:block}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin:4px 0 0}
+.pt{font-family:"Brasilero","Gochi Hand","Patrick Hand",cursive;font-weight:400;font-size:2.1rem;line-height:1.15;margin:6px 0 2px}
+.pr{color:var(--mut);font-size:.95rem;letter-spacing:.06em;margin:0 0 10px;line-height:1.45}
+.en{font-size:1.05rem;font-weight:600;line-height:1.45;margin:0 0 14px}
+.hid{filter:blur(7px);cursor:pointer}
+.note{background:rgba(0,156,59,.09);border-left:4px solid var(--ac);border-radius:0 12px 12px 0;padding:12px 14px;font-size:.95rem;line-height:1.55;clear:both}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.voice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.voice label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tip{font-size:.78rem;line-height:1.4;color:var(--mut);margin:8px 0 0}
+button{font:inherit;font-weight:700;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:99px;border:2px solid var(--ac);background:var(--card);color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+button:hover{background:rgba(0,156,59,.1)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+button svg{width:19px;height:19px;flex:none}
+button.p{background:var(--ac);color:#fff}
+button.p:hover{background:#00832f}
+select{font:inherit;font-size:.85rem;font-weight:600;color:var(--fg);background:transparent;border:1px solid transparent;border-radius:9px;padding:4px 6px;max-width:100%;cursor:pointer}
+select:hover{border-color:var(--bd);background:var(--card)}
+select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.row button{flex:1 1 auto}
+#done.on{background:rgba(0,156,59,.14);border-color:var(--ac);color:var(--fg)}
+#list{background:var(--card);border:2px solid var(--bd);border-radius:18px;overflow:hidden;margin:12px 0 0;padding:0;list-style:none}
+#list li{position:relative;display:flex;align-items:center;gap:12px;padding:13px 15px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
+#list li:first-child{border-top:0}
+#list li:hover{background:rgba(0,156,59,.07)}
+#list li:focus-visible{outline:3px solid var(--bl);outline-offset:-3px}
+#list li .n{flex:none;width:22px;font-variant-numeric:tabular-nums;font-weight:700;font-size:.82rem;color:var(--ac)}
+#list li .t{flex:1;line-height:1.35}
+#list li .ck{flex:none;color:var(--ac);font-weight:700;opacity:0}
+#list li.done .t{opacity:.55}
+#list li.done .ck{opacity:1}
+#list li.on{background:rgba(255,223,0,.25);box-shadow:inset 4px 0 0 var(--ac)}
+#list li.on .t{font-weight:700}
+.nl{margin:18px 0 0}
+.nl button{width:100%;padding:14px 18px;font-size:1rem}
+.wgrid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 24px}
+@media(min-width:520px){.wgrid{grid-template-columns:1fr 1fr}}
+.wi{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:12px 14px;color:var(--fg);transition:border-color .15s,background .15s}
+.wi:hover{background:rgba(0,156,59,.07);border-color:var(--ac)}
+.wi b{display:block;font-family:"Brasilero","Gochi Hand","Patrick Hand",cursive;font-weight:400;font-size:1.22rem;color:var(--ac);line-height:1.2}
+.wi span{display:block;font-size:.9rem;margin-top:2px;line-height:1.4}
+.wi em{display:block;font-style:normal;font-size:.78rem;color:var(--bl);margin-top:5px}
 @media(prefers-color-scheme:dark){.wi em{color:var(--ac2)}}
+#words,#frases,#cultura,#voz{display:none}
+body.t-p main>*:not(.tabs):not(#words),body.t-f main>*:not(.tabs):not(#frases),body.t-c main>*:not(.tabs):not(#cultura),body.t-v main>*:not(.tabs):not(#voz){display:none}
+body.t-p #words,body.t-f #frases,body.t-c #cultura,body.t-v #voz{display:block}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--bd);box-shadow:0 -6px 20px rgba(18,48,28,.08)}
+.tabs button{flex:1 1 0;max-width:130px;flex-direction:column;gap:3px;padding:7px 2px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-size:.66rem;font-weight:700;letter-spacing:.01em}
+.tabs button svg{width:24px;height:24px}
+.tabs button:hover{background:rgba(0,156,59,.08)}
+.tabs button.on{background:rgba(0,156,59,.13);color:var(--ac)}
+.flist,.clist,.vlist{display:grid;gap:10px;margin:12px 0 24px}
+.fr,.ct,.vr{display:block;width:100%;text-align:left;font:inherit;background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:12px 14px}
+.fr:hover,.ct:hover,.vr:hover{background:rgba(0,156,59,.07);border-color:var(--ac)}
+.fr b,.ct b{display:block;font-family:"Brasilero","Gochi Hand","Patrick Hand",cursive;font-weight:400;font-size:1.2rem;line-height:1.25;color:var(--ac)}
+.fr span,.ct span{display:block;font-size:.92rem;font-weight:600;line-height:1.4;margin-top:2px}
+.fr em,.ct em{display:block;font-style:normal;font-size:.86rem;line-height:1.45;color:var(--mut);margin-top:5px}
+.vr{display:flex;align-items:center;gap:10px}
+.vr .vname{flex:1;font-weight:700;font-size:.98rem;line-height:1.3}
+.vr .vlang{font-size:.76rem;font-weight:600;color:var(--mut)}
+.vr.on{border-color:var(--ac);background:rgba(0,156,59,.1)}
+.vr.on::after{content:"✓";color:var(--ac);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <div class="hero"><svg viewBox="0 0 800 330" role="img" aria-label="Rio de Janeiro at golden hour with Sugarloaf, Christ the Redeemer, palms and a toucan"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7db8"/><stop offset=".3" stop-color="#b79bb3"/><stop offset=".55" stop-color="#ffb978"/><stop offset=".8" stop-color="#ffe4a0"/><stop offset="1" stop-color="#fff2c2"/></linearGradient>
 <radialGradient id="sun"><stop offset="0" stop-color="#fffdf0"/><stop offset=".25" stop-color="#ffeaa0" stop-opacity=".9"/><stop offset="1" stop-color="#ffc060" stop-opacity="0"/></radialGradient>
@@ -96,12 +127,10 @@ h1{font-size:2rem;letter-spacing:.02em}.pt{font-size:2rem}.en{font-weight:400;fo
 <div class="row"><button id="prev">← Prev</button><button class="p" id="done">✓ Learned it</button><button id="next">Next →</button><button id="rnd">Quiz me</button></div>
 <h2 id="bk">Booklet</h2><ol id="list"></ol>
 <div class="nl"><button id="nxl" class="p"></button></div>
-<div class="foot"><svg viewBox="0 0 420 112" aria-hidden="true"><defs><radialGradient id="bl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4d9df"/></radialGradient><radialGradient id="bs" cx=".35" cy=".3" r=".8"><stop offset=".55" stop-color="#001040" stop-opacity="0"/><stop offset="1" stop-color="#001040" stop-opacity=".45"/></radialGradient><clipPath id="bc"><circle cx="46" cy="46" r="44"/></clipPath>
-<radialGradient id="wood" cx=".35" cy=".3"><stop offset="0" stop-color="#d89a58"/><stop offset="1" stop-color="#6b3a14"/></radialGradient><radialGradient id="skin" cx=".4" cy=".35"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#e2bd80"/></radialGradient><radialGradient id="jg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9ea1b4"/></radialGradient>
-<radialGradient id="pt" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#8e0a28"/><stop offset=".45" stop-color="#ff3f6c"/><stop offset="1" stop-color="#ff9db5"/></radialGradient><linearGradient id="lf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d5a2a"/><stop offset="1" stop-color="#43b45c"/></linearGradient><filter id="b1"><feGaussianBlur stdDeviation=".8"/></filter><filter id="ds"><feDropShadow dx="1.5" dy="3" stdDeviation="2" flood-opacity=".3"/></filter></defs><ellipse cx="210" cy="106" rx="200" ry="5" fill="#000" opacity=".12"/><g transform="translate(20 8)" filter="url(#ds)" id="ball" style="cursor:pointer" role="button" tabindex="0" aria-label="palavras em forma básica"><circle cx="46" cy="46" r="44" fill="url(#bl)"/><g clip-path="url(#bc)"><polygon points="46.0,32.0 59.3,41.7 54.2,57.3 37.8,57.3 32.7,41.7" fill="#1a1a1f"/><path d="M46.0 32.0L46.0 19.0" stroke="#2b2b33" stroke-width="1.6"/><polygon points="64.8,20.1 59.4,3.3 73.6,-7.0 87.9,3.3 82.4,20.1" fill="#1a1a1f"/><path d="M46.0 19.0L27.2 20.1" stroke="#2b2b33" stroke-width="1.6"/><path d="M46.0 19.0L64.8 20.1" stroke="#2b2b33" stroke-width="1.6"/><path d="M59.3 41.7L71.7 37.7" stroke="#2b2b33" stroke-width="1.6"/><polygon points="76.4,55.9 90.7,45.5 105.0,55.9 99.5,72.7 81.9,72.7" fill="#1a1a1f"/><path d="M71.7 37.7L64.8 20.1" stroke="#2b2b33" stroke-width="1.6"/><path d="M71.7 37.7L76.4 55.9" stroke="#2b2b33" stroke-width="1.6"/><path d="M54.2 57.3L61.9 67.8" stroke="#2b2b33" stroke-width="1.6"/><polygon points="46.0,78.0 60.3,88.4 54.8,105.1 37.2,105.1 31.7,88.4" fill="#1a1a1f"/><path d="M61.9 67.8L76.4 55.9" stroke="#2b2b33" stroke-width="1.6"/><path d="M61.9 67.8L46.0 78.0" stroke="#2b2b33" stroke-width="1.6"/><path d="M37.8 57.3L30.1 67.8" stroke="#2b2b33" stroke-width="1.6"/><polygon points="15.6,55.9 10.1,72.7 -7.5,72.7 -13.0,55.9 1.3,45.5" fill="#1a1a1f"/><path d="M30.1 67.8L46.0 78.0" stroke="#2b2b33" stroke-width="1.6"/><path d="M30.1 67.8L15.6 55.9" stroke="#2b2b33" stroke-width="1.6"/><path d="M32.7 41.7L20.3 37.7" stroke="#2b2b33" stroke-width="1.6"/><polygon points="27.2,20.1 9.6,20.1 4.1,3.3 18.4,-7.0 32.6,3.3" fill="#1a1a1f"/><path d="M20.3 37.7L15.6 55.9" stroke="#2b2b33" stroke-width="1.6"/><path d="M20.3 37.7L27.2 20.1" stroke="#2b2b33" stroke-width="1.6"/></g><circle cx="46" cy="46" r="44" fill="url(#bs)"/><ellipse cx="33" cy="26" rx="13" ry="7" fill="#fff" opacity=".6" transform="rotate(-30 33 26)" filter="url(#b1)"/></g><g transform="translate(140 4)" filter="url(#ds)" id="drum" style="cursor:pointer" role="button" tabindex="0" aria-label="pandeiro"><g class="dr"><circle cx="52" cy="52" r="46" fill="url(#wood)"/><circle cx="52" cy="52" r="46" fill="none" stroke="#4a2509" stroke-width="2"/><circle cx="52" cy="52" r="38" fill="url(#skin)"/><circle cx="52" cy="52" r="38" fill="none" stroke="#c99c55" stroke-width="1.5"/><circle cx="91.9" cy="65.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="76.7" cy="86.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="52.0" cy="94.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="27.3" cy="86.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="12.1" cy="65.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="12.1" cy="39.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="27.3" cy="18.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="52.0" cy="10.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="76.7" cy="18.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><circle cx="91.9" cy="39.0" r="2" fill="#cfd2dc" stroke="#555" stroke-width=".6"/><g transform="rotate(-90 52 52)"><rect x="46" y="1" width="12" height="9" rx="2" fill="#2a1507"/><circle cx="49" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="55" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="49" cy="5.5" r="1.3" fill="#8a8c9c"/><circle cx="55" cy="5.5" r="1.3" fill="#8a8c9c"/></g><g transform="rotate(-18 52 52)"><rect x="46" y="1" width="12" height="9" rx="2" fill="#2a1507"/><circle cx="49" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="55" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="49" cy="5.5" r="1.3" fill="#8a8c9c"/><circle cx="55" cy="5.5" r="1.3" fill="#8a8c9c"/></g><g transform="rotate(54 52 52)"><rect x="46" y="1" width="12" height="9" rx="2" fill="#2a1507"/><circle cx="49" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="55" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="49" cy="5.5" r="1.3" fill="#8a8c9c"/><circle cx="55" cy="5.5" r="1.3" fill="#8a8c9c"/></g><g transform="rotate(126 52 52)"><rect x="46" y="1" width="12" height="9" rx="2" fill="#2a1507"/><circle cx="49" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="55" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="49" cy="5.5" r="1.3" fill="#8a8c9c"/><circle cx="55" cy="5.5" r="1.3" fill="#8a8c9c"/></g><g transform="rotate(198 52 52)"><rect x="46" y="1" width="12" height="9" rx="2" fill="#2a1507"/><circle cx="49" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="55" cy="5.5" r="4.2" fill="url(#jg)" stroke="#7e8090" stroke-width=".7"/><circle cx="49" cy="5.5" r="1.3" fill="#8a8c9c"/><circle cx="55" cy="5.5" r="1.3" fill="#8a8c9c"/></g><g transform="rotate(0 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(15 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(30 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><g transform="rotate(45 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(60 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(75 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><g transform="rotate(90 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(105 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(120 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><g transform="rotate(135 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(150 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(165 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><g transform="rotate(180 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(195 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(210 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><g transform="rotate(225 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(240 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(255 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><g transform="rotate(270 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(285 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(300 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><g transform="rotate(315 52 52)"><path d="M49 17h6l-3 7z" fill="#009c3b"/></g><g transform="rotate(330 52 52)"><path d="M49 17h6l-3 7z" fill="#ffdf00"/></g><g transform="rotate(345 52 52)"><path d="M49 17h6l-3 7z" fill="#002776"/></g><polygon points="52,32 72,52 52,72 32,52" fill="#ffdf00" stroke="#009c3b" stroke-width="2"/><circle cx="52" cy="52" r="10" fill="#002776"/><path d="M43 50Q52 46 61 54" stroke="#fff" stroke-width="2" fill="none"/><path d="M20 22A44 44 0 0 1 46 8" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/></g></g><g transform="translate(272 6)" filter="url(#ds)"><g transform="translate(56 54) rotate(215)"><path d="M0 0C20-14 50-10 66 6C50 20 20 20 0 0Z" fill="url(#lf)" stroke="#0b4d24" stroke-width=".8"/><path d="M0 0L64 6M16-2l12-8M16 2l12 8M34 1l12-7M34 4l12 7" stroke="#0b4d24" stroke-width=".8" fill="none" opacity=".7"/></g><g transform="translate(56 54) rotate(325)"><path d="M0 0C20-14 50-10 66 6C50 20 20 20 0 0Z" fill="url(#lf)" stroke="#0b4d24" stroke-width=".8"/><path d="M0 0L64 6M16-2l12-8M16 2l12 8M34 1l12-7M34 4l12 7" stroke="#0b4d24" stroke-width=".8" fill="none" opacity=".7"/></g><g transform="translate(56 54) rotate(0)"><path d="M0 0C-26-6-30-44-6-48C4-50 10-50 14-44C30-36 24-6 0 0Z" fill="url(#pt)" stroke="#c9183f" stroke-width=".8"/><path d="M0 -6L0 -40M-4-6L-12-38M4-6L12-36" stroke="#8e0b28" stroke-width=".8" opacity=".5" fill="none"/></g><g transform="translate(56 54) rotate(72)"><path d="M0 0C-26-6-30-44-6-48C4-50 10-50 14-44C30-36 24-6 0 0Z" fill="url(#pt)" stroke="#c9183f" stroke-width=".8"/><path d="M0 -6L0 -40M-4-6L-12-38M4-6L12-36" stroke="#8e0b28" stroke-width=".8" opacity=".5" fill="none"/></g><g transform="translate(56 54) rotate(144)"><path d="M0 0C-26-6-30-44-6-48C4-50 10-50 14-44C30-36 24-6 0 0Z" fill="url(#pt)" stroke="#c9183f" stroke-width=".8"/><path d="M0 -6L0 -40M-4-6L-12-38M4-6L12-36" stroke="#8e0b28" stroke-width=".8" opacity=".5" fill="none"/></g><g transform="translate(56 54) rotate(216)"><path d="M0 0C-26-6-30-44-6-48C4-50 10-50 14-44C30-36 24-6 0 0Z" fill="url(#pt)" stroke="#c9183f" stroke-width=".8"/><path d="M0 -6L0 -40M-4-6L-12-38M4-6L12-36" stroke="#8e0b28" stroke-width=".8" opacity=".5" fill="none"/></g><g transform="translate(56 54) rotate(288)"><path d="M0 0C-26-6-30-44-6-48C4-50 10-50 14-44C30-36 24-6 0 0Z" fill="url(#pt)" stroke="#c9183f" stroke-width=".8"/><path d="M0 -6L0 -40M-4-6L-12-38M4-6L12-36" stroke="#8e0b28" stroke-width=".8" opacity=".5" fill="none"/></g><circle cx="56" cy="54" r="8" fill="#6a051c" filter="url(#b1)"/><path d="M56 54L72 34" stroke="#ffc0cd" stroke-width="3.4" stroke-linecap="round"/><circle cx="72.0" cy="34.0" r="1.5" fill="#ffd23f"/><circle cx="71.2" cy="35.4" r="1.5" fill="#ffd23f"/><circle cx="68.4" cy="36.8" r="1.5" fill="#ffd23f"/><circle cx="67.6" cy="38.2" r="1.5" fill="#ffd23f"/><circle cx="64.8" cy="39.6" r="1.5" fill="#ffd23f"/><circle cx="64.0" cy="41.0" r="1.5" fill="#ffd23f"/><circle cx="61.2" cy="42.4" r="1.5" fill="#ffd23f"/><circle cx="60.4" cy="43.8" r="1.5" fill="#ffd23f"/><circle cx="73" cy="33" r="2.4" fill="#d6102f"/></g></svg><p>Boa viagem! 🌴 Bola: palavras · Pandeiro: batida</p></div>
-<section id="words">
-<div class="top"><h1>Palavras</h1><button id="backw">← Voltar</button></div>
-<p class="pr">Base forms: the word before you conjugate it. Tap a word to hear it.</p>
+<nav class="tabs" role="tablist" aria-label="Páginas"><button class="tab on" data-tab="" role="tab" aria-selected="true" aria-label="Aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.4C10.6 6 8.6 5.4 4.5 5.4v12.2c4.1 0 6.1.6 7.5 2 1.4-1.4 3.4-2 7.5-2V5.4c-4.1 0-6.1.6-7.5 2z"/><path d="M12 7.4v12.2"/></svg><span>Aula</span></button><button class="tab" data-tab="p" role="tab" aria-selected="false" aria-label="Palavras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.85"/><path d="M12 7.3l3.5 2.55-1.33 4.1h-4.34L8.5 9.85z" fill="currentColor" stroke="none"/><path d="M12 7.3V3.2M15.5 9.85l3.9-1.3M14.17 13.95l2.4 3.3M9.83 13.95l-2.4 3.3M8.5 9.85L4.6 8.55"/></svg><span>Palavras</span></button><button class="tab" data-tab="f" role="tab" aria-selected="false" aria-label="Frases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.85"/><circle cx="12" cy="12" r="2.3"/><path d="M12 14.3v3.2M6.9 9.4l2.2 1.3M17.1 9.4l-2.2 1.3M8.4 17.2l1.7-2.1M15.6 17.2l-1.7-2.1M12 3.2v6.5"/></svg><span>Frases</span></button><button class="tab" data-tab="c" role="tab" aria-selected="false" aria-label="Cultura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.2" r="2.7"/><circle cx="16.6" cy="10.4" r="2.7"/><circle cx="14.8" cy="15.7" r="2.7"/><circle cx="9.2" cy="15.7" r="2.7"/><circle cx="7.4" cy="10.4" r="2.7"/><circle cx="12" cy="12" r="1.5" fill="#ffdf00" stroke="none"/></svg><span>Cultura</span></button><button class="tab" data-tab="v" role="tab" aria-selected="false" aria-label="Voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.2" width="6" height="10.4" rx="3"/><path d="M5.4 11.6a6.6 6.6 0 0 0 13.2 0M12 18.2V21M9 21h6"/></svg><span>Voz</span></button></nav>
+<section id="frases"><div class="top"><h1>Frases</h1><span class="cd">Nível 1</span></div><p class="pr">All 24 phrases. Tap one to hear it.</p><div class="flist" id="flist"></div></section><section id="cultura"><div class="top"><h1>Cultura</h1><span class="cd">Brasil</span></div><p class="pr">Small facts about Brazil. Tap one to hear the Portuguese.</p><div class="clist" id="clist"></div></section><section id="voz"><div class="top"><h1>Voz</h1><span class="cd" id="vcount"></span></div><p class="pr">Pick the voice for every phrase. Tap a name to hear a test.</p><div class="row" style="margin:0 0 4px"><button id="vtest" class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.3L12 5.4v13.2L7.3 14.4H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>Ouvir teste</button></div><div class="vlist" id="vlist"></div></section><section id="words">
+<div class="top"><h1>Palavras</h1><span class="cd">Formas base</span></div>
+<p class="pr">The word before you conjugate it. Tap a word to hear it.</p>
 <div class="wgrid" id="wgrid"></div>
 </section>
 </main>
@@ -166,59 +195,41 @@ const L2=[
 const E=["👋","🤝","🗣️","🔁","☕","🤙","🙏","💸","🚻","🍻","🤷","🎶","👍","🌎","😎","🍽️","💛","🏖️","😴","🆘","😌","🍴","🔌","🌅"];
 let VO=[],PL=[];const hasTTS="speechSynthesis" in window;
 const PT=v=>v.lang.replace("_","-").toLowerCase().startsWith("pt"),BR=v=>v.lang.replace("_","-").toLowerCase()==="pt-br";
-const sc=v=>(BR(v)?100:0)+(/natural|premium|enhanced|neural/i.test(v.name)?50:0)+(/google|online/i.test(v.name)?25:0)+(/luciana|francisca|thalita|antonio|felipe|fernanda|vitoria/i.test(v.name)?15:0);
-function pick(){if(S.voice){const m=VO.find(v=>v.name===S.voice);if(m)return m}return VO.filter(BR).sort((a,b)=>sc(b)-sc(a))[0]||null}
+const sc=v=>{const n=(v.name||"").toLowerCase(),l=(v.lang||"").replace("_","-").toLowerCase();
+ let s=l==="pt-br"?120:l.indexOf("pt")===0?50:0;
+ if(/google/.test(n))s+=45;
+ if(/microsoft|azure/.test(n))s+=35;
+ if(/natural|neural|premium|enhanced|siri|eloquence/.test(n))s+=40;
+ if(/luciana|francisca|thalita|antonio|felipe|fernanda|vitoria|joana|ricardo|maria|daniel/.test(n))s+=25;
+ if(/compact|espeak|festival|pico/.test(n))s-=45;
+ return s};
+function pick(){if(S.voice){const m=VO.find(v=>v.name===S.voice);if(m)return m}
+ const br=VO.filter(BR).sort((a,b)=>sc(b)-sc(a))[0];
+ if(br)return br;
+ return VO.filter(PT).sort((a,b)=>sc(b)-sc(a))[0]||null}
 function fillSel(){const el=document.getElementById("vsel");if(!el)return;
- PL=VO.filter(PT).sort((a,b)=>(BR(b)-BR(a))||(sc(b)-sc(a)));
- if(!PL.length){el.style.display="none";return}
- const c=pick();el.style.display="";
- el.innerHTML=PL.map((v,i)=>`<option value="${i}"${c&&c.name===v.name?" selected":""}>${v.name} (${v.lang})</option>`).join("")}
-if(hasTTS){const lv=()=>{VO=speechSynthesis.getVoices();fillSel()};lv();speechSynthesis.onvoiceschanged=lv}
+ PL=VO.filter(PT).sort((a,b)=>sc(b)-sc(a));
+ const w=el.closest(".voice");
+ if(!PL.length){if(w)w.style.display="none";return}
+ if(w)w.style.display="";
+ const c=pick();
+ el.innerHTML=PL.map((v,i)=>`<option value="${i}"${c&&c.name===v.name?" selected":""}>${v.name} (${v.lang.replace("_","-")})</option>`).join("")}
+function refreshVoices(){VO=speechSynthesis.getVoices();fillSel();renderVoices()}
+if(hasTTS)setTimeout(refreshVoices,0);
+if(hasTTS&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+function speak(t,slow){
+ if(!hasTTS||!t)return false;
+ speechSynthesis.cancel();
+ const v=pick(),u=new SpeechSynthesisUtterance(t);
+ u.lang="pt-BR";u.pitch=1;u.volume=1;u.rate=slow?.62:.88;
+ if(v)u.voice=v;
+ speechSynthesis.speak(u);return true}
 function say(slow){
  const bt=document.getElementById("bt"),txt=L[cur][1].split(" / ")[0];
- if(!hasTTS){bt.textContent="This browser can't speak 😅";return}
- speechSynthesis.cancel();
- const v=pick(),u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";if(v)u.voice=v;
- u.rate=slow?.6:.9;
- bt.textContent=(VO.length&&!v?"No pt-BR voice found on this device. ":"🔊 ")+txt;
- speechSynthesis.speak(u);
-}
-let AC,BT;
-function samba(){
- AC=AC||new(window.AudioContext||window.webkitAudioContext)();
- if(AC.state==="suspended"&&AC.resume)AC.resume();
- const t0=AC.currentTime+.08,bpm=96,st=60/bpm/4,bars=4,steps=bars*16;
- const comp=AC.createDynamicsCompressor();
- comp.threshold.value=-14;comp.ratio.value=4;comp.connect(AC.destination);
- const out=AC.createGain();out.gain.value=.75;out.connect(comp);
- const nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=nb.getChannelData(0);
- for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- const noise=(t,dur,f,g,q)=>{const s=AC.createBufferSource(),b=AC.createBiquadFilter(),a=AC.createGain();s.buffer=nb;b.type="bandpass";b.frequency.value=f;b.Q.value=q||1.1;a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+.004);a.gain.exponentialRampToValueAtTime(.0006,t+dur);s.connect(b);b.connect(a);a.connect(out);s.start(t);s.stop(t+dur+.03)};
- const tone=(t,f,g,dur,type)=>{const o=AC.createOscillator(),a=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f*1.02,t);o.frequency.exponentialRampToValueAtTime(f,t+Math.min(.12,dur));a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.0006,t+dur);o.connect(a);a.connect(out);o.start(t);o.stop(t+dur+.04)};
- const surdo=(t,f,g,dur)=>{tone(t,f,g,dur,"sine");noise(t,.05,f*6,g*.25,1.4)};
- const bass=[73.4,73.4,98,110];
- const mel=[587,698,784,880,784,698,587];
- for(let b=0;b<bars;b++){
-  const base=t0+b*16*st;
-  for(let k=0;k<16;k++){
-   const t=base+k*st;
-   if(k%2===0)noise(t,.06,4200,k%4===0?.09:.05,1.6);else noise(t,.03,5000,.025,2);
-   if(k%2===0)noise(t,.11,k%4===0?1500:1130,.08,9);
-   if(k===3||k===6||k===11||k===14)noise(t,.05,3100,.16,2.2);
-   if(k===0)surdo(t,72,.3,.09);
-   if(k===4||k===12)surdo(t,78,.72,.26);
-   if(k===8)surdo(t,72,.32,.1);
-   if(k===0||k===6||k===10)tone(t,bass[b],.3,.22,"triangle");
-   if(b>=2&&(k===0||k===3||k===6||k===10||k===13))tone(t,mel[(k+b*5)%mel.length],.12,.3,"sine");
-  }
- }
- const end=t0+steps*st;
- surdo(end,70,.8,.5);noise(end,.4,2600,.3,1.2);noise(end,.02,9000,.2,3);
- return steps*st;
-}
-function beat(){
- const dur=samba(),dr=document.querySelector(".dr");
- if(dr){dr.classList.add("hit");clearTimeout(BT);BT=setTimeout(()=>dr.classList.remove("hit"),dur*1000+500)}
+ if(!hasTTS){bt.textContent="This browser can't speak.";return}
+ const v=pick();
+ bt.textContent=v?txt:"No pt-BR voice found on this device. "+txt;
+ speak(txt,slow);
 }
 const ST="ptdia";let S={start:Date.now(),done:[]};
 try{S=JSON.parse(localStorage.getItem(ST))||S}catch(e){}
@@ -229,17 +240,16 @@ const $=i=>document.getElementById(i);
 const left=Math.ceil((new Date("2027-02-13T00:00:00")-Date.now())/864e5);
 $("cd").textContent=left>0?left+" days to go":"Boa viagem!";
 function show(){const[t,p,r,e,n]=L[cur];
-$("card").innerHTML=`<div class="badge">${L[cur][5]||E[cur]||"🇧🇷"}</div><div class="tag">Nível ${S.lv+1} · Day ${cur+1} of ${L.length} · ${t}</div><div class="pt">${p}</div><div class="pr">${r}</div><div class="en ${hide?"hid":""}" id="en">${e}</div><div class="note">${n}</div><div class="ctl"><button id="listen" class="p">🔊 Ouvir</button><button id="slow">🐢 devagar</button></div><select id="vsel" aria-label="Voz"></select><div id="bt" class="tip">Tip: pick a Brazil (pt-BR) voice from the list. Natural, Premium and Google voices sound best.</div>`;
+$("card").innerHTML=`<div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#009c3b"/><path d="M12 4.4 20.6 12 12 19.6 3.4 12z" fill="#ffdf00"/><circle cx="12" cy="12" r="3.7" fill="#002776"/></svg></div><div class="tag">Nível ${S.lv+1} · Day ${cur+1} of ${L.length} · ${t}</div><div class="pt">${p}</div><div class="pr">${r}</div><div class="en ${hide?"hid":""}" id="en">${e}</div><div class="note">${n}</div><div class="ctl"><button id="listen" class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.3L12 5.4v13.2L7.3 14.4H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>Ouvir</button><button id="slow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.8V12l2.8 2"/></svg>Devagar</button></div><div class="voice"><label for="vsel">Voz</label><select id="vsel" aria-label="Voz"></select></div><div id="bt" class="tip">Tap Ouvir to hear the phrase. Pick a Brazil (pt-BR) voice in the list.</div>`;
 if(hide)$("en").onclick=()=>$("en").classList.remove("hid");
-$("done").textContent=D().includes(cur)?"✓ Done (undo)":"✓ Learned it";
-$("list").innerHTML=L.map((x,i)=>`<li class="${D().includes(i)?"done":""}" data-i="${i}"><b>${i+1}.</b> ${x[1]}</li>`).join("");
-fillSel();$("nxl").textContent=S.lv<LV.length-1?"🚀 Próximo nível →":"↺ Voltar ao nível 1";$("bk").textContent="Booklet · Nível "+(S.lv+1);document.querySelectorAll("li").forEach(li=>li.onclick=()=>{cur=+li.dataset.i;hide=false;show();scrollTo(0,0)})}
+$("done").innerHTML=D().includes(cur)?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9 17l10-10"/></svg>Learned`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9 17l10-10"/></svg>Learned it`;$("done").classList.toggle("on",D().includes(cur));
+$("list").innerHTML=L.map((x,i)=>`<li class="${D().includes(i)?"done":""}${i===cur?" on":""}" data-i="${i}" tabindex="0"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${x[1]}</span><span class="ck">✓</span></li>`).join("");renderFrases();
+fillSel();$("nxl").textContent=S.lv<LV.length-1?"Próximo nível →":"Voltar ao nível 1";$("bk").textContent="Booklet · Nível "+(S.lv+1);document.querySelectorAll("li").forEach(li=>li.onclick=()=>{cur=+li.dataset.i;hide=false;show();scrollTo(0,0)})}
 $("prev").onclick=()=>{cur=Math.max(0,cur-1);hide=false;show()};
 $("next").onclick=()=>{cur=Math.min(L.length-1,cur+1);hide=false;show()};
 $("done").onclick=()=>{S.d[S.lv]=D().includes(cur)?D().filter(x=>x!=cur):[...D(),cur];save();show()};
 $("rnd").onclick=()=>{cur=Math.floor(Math.random()*L.length);hide=true;show()};
 $("nxl").onclick=()=>{S.lv=(S.lv+1)%LV.length;L=LV[S.lv];cur=0;hide=false;save();show();scrollTo(0,0)};
-const dr=document.getElementById("drum");if(dr){dr.onclick=beat;dr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();beat()}}}
 show();
 $("card").onchange=e=>{if(e.target.id==="vsel"&&PL[e.target.value]){S.voice=PL[e.target.value].name;save();say(false)}};
 $("card").onclick=e=>{if(e.target.closest("#slow"))say(true);else if(e.target.closest("#listen"))say(false)};
@@ -274,23 +284,59 @@ const W=[
 ["grande","big",""],
 ["novo / nova","new",""]
 ];
-function speakWord(t){
- if(!hasTTS)return;
- speechSynthesis.cancel();
- const v=pick(),u=new SpeechSynthesisUtterance(t);
- u.lang="pt-BR";if(v)u.voice=v;u.rate=.85;
- speechSynthesis.speak(u);
-}
+function speakWord(t){speak(t,false)}
 const wg=document.getElementById("wgrid");
 if(wg){
  wg.innerHTML=W.map(w=>`<button class="wi" data-t="${w[0].split(" / ")[0]}"><b>${w[0]}</b><span>${w[1]}</span>${w[2]?`<em>seen as: ${w[2]}</em>`:""}</button>`).join("");
  wg.onclick=e=>{const b=e.target.closest(".wi");if(b)speakWord(b.dataset.t)};
 }
-const ball=document.getElementById("ball");
-if(ball){
- ball.onclick=()=>{document.body.classList.toggle("wv");scrollTo(0,0)};
- ball.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ball.onclick()}};
+function goTab(name){
+ document.body.className=name?"t-"+name:"";
+ document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
+ scrollTo(0,0);
+ if(name==="f")renderFrases();
+ if(name==="v")renderVoices();
 }
-const bw=document.getElementById("backw");
-if(bw)bw.onclick=()=>{document.body.classList.remove("wv");scrollTo(0,0)};
+document.querySelectorAll(".tab").forEach(b=>{b.onclick=()=>goTab(b.dataset.tab)});
+
+// --- bottom tabs: phrases, culture, voices ---
+const CT=[
+["Cristo Redentor","Cristo Redentor","Christ the Redeemer on Corcovado hill, above Rio."],
+["Pão de Açúcar","Pão de Açúcar","Sugarloaf Mountain. The cable car gives the best view of the bay."],
+["Futebol","O Brasil é o país do futebol.","Brazil won the World Cup five times. Football is a second language here."],
+["Carnaval","Carnaval","The big party before Lent: samba, costumes and parades in Rio and Salvador."],
+["Cafezinho","Um cafezinho, por favor.","Small, strong coffee, served all day. Say sem açúcar for no sugar."],
+["Festa Junina","Festa Junina","The June party: forró music, square dancing and corn food."],
+["Capoeira","Capoeira","Afro-Brazilian dance and martial art, with berimbau music."],
+["Praia","Vamos à praia!","Beach life: Copacabana, Ipanema and cold coconut water."],
+["Saudade","Que saudade!","A warm missing for a person, a place or a time. No English word for it."]
+];
+function renderFrases(){
+ const el=document.getElementById("flist");if(!el)return;
+ el.innerHTML=L.map((x,i)=>`<button class="fr" data-i="${i}"><b>${x[1]}</b><span>${x[3]}</span><em>${x[2]}</em></button>`).join("");
+}
+const flist=document.getElementById("flist");
+if(flist)flist.onclick=e=>{const b=e.target.closest(".fr");if(b)speak(L[+b.dataset.i][1].split(" / ")[0],false)};
+const clist=document.getElementById("clist");
+if(clist){
+ clist.innerHTML=CT.map(c=>`<button class="ct" data-t="${c[1]}"><b>${c[0]}</b><span>${c[1]}</span><em>${c[2]}</em></button>`).join("");
+ clist.onclick=e=>{const b=e.target.closest(".ct");if(b)speak(b.dataset.t,false)};
+}
+function renderVoices(){
+ const el=document.getElementById("vlist");if(!el)return;
+ const cnt=document.getElementById("vcount");
+ if(!hasTTS){if(cnt)cnt.textContent="0";el.innerHTML='<p class="pr">This browser can not speak.</p>';return}
+ const list=VO.filter(PT).sort((a,b)=>sc(b)-sc(a));
+ if(cnt)cnt.textContent=list.length?list.length+" vozes":"0";
+ if(!list.length){el.innerHTML='<p class="pr">No Portuguese voice found. Add one in your phone or browser settings.</p>';return}
+ const c=pick();
+ el.innerHTML=list.map((v,i)=>`<button class="vr${c&&c.name===v.name?" on":""}" data-v="${i}"><span class="vname">${v.name}</span><span class="vlang">${v.lang.replace("_","-")}</span></button>`).join("");
+}
+const vlist=document.getElementById("vlist");
+if(vlist)vlist.onclick=e=>{const b=e.target.closest(".vr");if(!b)return;
+ const list=VO.filter(PT).sort((a,b)=>sc(b)-sc(a)),v=list[+b.dataset.v];if(!v)return;
+ S.voice=v.name;save();renderVoices();fillSel();
+ speak("Oi! Tudo bem? Eu falo português do Brasil.",false)};
+const vtest=document.getElementById("vtest");
+if(vtest)vtest.onclick=()=>speak("Oi, tudo bem? Eu falo português do Brasil.",false);
 </script></body></html>
