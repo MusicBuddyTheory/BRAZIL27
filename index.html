@@ -201,10 +201,12 @@ const sc=v=>{const n=(v.name||"").toLowerCase(),l=(v.lang||"").replace("_","-").
  if(/microsoft|azure/.test(n))s+=35;
  if(/natural|neural|premium|enhanced|siri|eloquence/.test(n))s+=40;
  if(/luciana|francisca|thalita|antonio|felipe|fernanda|vitoria|joana|ricardo|maria|daniel/.test(n))s+=25;
+ if(/luciana/.test(n))s+=80;
  if(/compact|espeak|festival|pico/.test(n))s-=45;
  return s};
-function pick(){if(S.voice){const m=VO.find(v=>v.name===S.voice);if(m)return m}
- return GOOD()[0]||null}
+function pick(){const g=GOOD();
+ if(S.voice){const m=g.find(v=>v.name===S.voice);if(m)return m}
+ return g[0]||null}
 const HUM=v=>{const n=(v.name||"").toLowerCase(),l=(v.lang||"").replace("_","-").toLowerCase();
  if(l!=="pt-br")return false;
  if(/luciana/.test(n))return true;
@@ -252,7 +254,7 @@ function show(){const[t,p,r,e,n]=L[cur];
 $("card").innerHTML=`<div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#009c3b"/><path d="M12 4.4 20.6 12 12 19.6 3.4 12z" fill="#ffdf00"/><circle cx="12" cy="12" r="3.7" fill="#002776"/></svg></div><div class="tag">Nível ${S.lv+1} · Day ${cur+1} of ${L.length} · ${t}</div><div class="pt">${p}</div><div class="pr">${r}</div><div class="en ${hide?"hid":""}" id="en">${e}</div><div class="note">${n}</div><div class="ctl"><button id="listen" class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.3L12 5.4v13.2L7.3 14.4H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>Ouvir</button><button id="slow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.8V12l2.8 2"/></svg>Devagar</button></div><div class="voice"><label for="vsel">Voz</label><select id="vsel" aria-label="Voz"></select></div><div id="bt" class="tip">Tap Ouvir to hear the phrase. Pick a Brazil (pt-BR) voice in the list.</div>`;
 if(hide)$("en").onclick=()=>$("en").classList.remove("hid");
 $("done").innerHTML=D().includes(cur)?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9 17l10-10"/></svg>Learned`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9 17l10-10"/></svg>Learned it`;$("done").classList.toggle("on",D().includes(cur));
-$("list").innerHTML=L.map((x,i)=>`<li class="${D().includes(i)?"done":""}${i===cur?" on":""}" data-i="${i}" tabindex="0"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${x[1]}</span><span class="ck">✓</span></li>`).join("");renderFrases();
+$("list").innerHTML=L.map((x,i)=>`<li class="${D().includes(i)?"done":""}${i===cur?" on":""}" data-i="${i}" tabindex="0"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${x[1]}</span><span class="ck">✓</span></li>`).join("");
 fillSel();$("nxl").textContent=S.lv<LV.length-1?"Próximo nível →":"Voltar ao nível 1";$("bk").textContent="Booklet · Nível "+(S.lv+1);document.querySelectorAll("li").forEach(li=>li.onclick=()=>{cur=+li.dataset.i;hide=false;show();scrollTo(0,0)})}
 $("prev").onclick=()=>{cur=Math.max(0,cur-1);hide=false;show()};
 $("next").onclick=()=>{cur=Math.min(L.length-1,cur+1);hide=false;show()};
